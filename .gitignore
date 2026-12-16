@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project outputs
+/data/*
+!/data/policy/
+/data/policy/*
+!/data/policy/protocol_v1_locked.json
+/checkpoints/
+/natural_language_autoencoders/
+/.rl-src/
+/.venv-rl/
+/wandb/
