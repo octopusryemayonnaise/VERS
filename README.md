@@ -98,6 +98,9 @@ Some steps need outputs from earlier steps:
   not in this repository. The lock scripts skip the hash of a missing note.
 - **Judge.** The trace audit and the reading test used `gpt-5.6-luna` through the OpenAI API.
   A rerun needs your own `OPENAI_API_KEY` in `.env`; no key is included here.
+  For new runs, change the trace-audit prompt in `scripts/audit_trace_quality.py` first:
+  OpenAI treats its current wording ("a worked example to teach a student") as a policy
+  violation.
 
 ### Steps without a full script
 
