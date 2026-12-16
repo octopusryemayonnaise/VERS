@@ -97,7 +97,7 @@ Some steps need outputs from earlier steps:
 - **Protocol files.** Some scripts name local protocol notes (`EXPERIMENT-*.md`) that are
   not in this repository. The lock scripts skip the hash of a missing note.
 - **Judge.** The trace audit and the reading test used `gpt-5.6-luna` through the OpenAI API.
-  That account is now suspended, so a rerun needs a different judge account.
+  A rerun needs your own `OPENAI_API_KEY` in `.env`; no key is included here.
 
 ### Steps without a full script
 
