@@ -28,6 +28,13 @@ double-blind review. Step 1 below trains it from scratch and writes
 Each checkpoint has an `nla_meta.yaml` with the prompt template, the injection token and
 the injection scale (1,000). Load these values from the file; do not hard-code them.
 
+## The direction N
+
+`data/pool/dir_A_1trace.pt` is the deployed VERS direction *N*: one unit vector of 2,048
+numbers (sha256 `6efc8476…ad44`). Steering with it needs only this file and Qwen3-1.7B, not
+the NLA checkpoints. For example, `make gsm8k-full` runs base, VERS and the concision prompt
+on the full GSM8K test.
+
 ## Setup
 
 ```bash
@@ -66,6 +73,7 @@ Targets are listed in the order they depend on each other.
 | 2. Directions | `explanations` `construction` `dir-D` `dir-P` `local-edit` | §3.2–3.3, §4.2, App. A–B | 1 GPU |
 | 3. Policy (1.7B) | `policy-select` `policy-controls` `policy-eval` `policy-regrade` | §4.1, §4.3, App. D–E | 4× A100 |
 | | `gsm8k-full` | §4.3 (full GSM8K) | 1 GPU, ~3.5 h |
+| | `doubt-breaks` `delay-ablation` | §1, §3.4, App. A, App. D | CPU |
 | | `strength-sweep` `dom150` `kv-cache` `long-trace` `continuation` | §4.3–4.4, App. D.1, App. F.1 | 1–4 GPUs |
 | | `trace-audit` | §6.1, App. H.2 | API judge |
 | 4. Transfer | `transfer-cohorts` `transfer-fit` `transfer-maps` `transfer-screen` `transfer-dev` `transfer-confirm` `transfer-controls` `transfer-regrade` | §5, App. G | 1 A100 per 8B/30B run; 4× A100 (tensor parallel) for 235B |

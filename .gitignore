@@ -227,6 +227,9 @@ __marimo__/
 !/data/policy/
 /data/policy/*
 !/data/policy/protocol_v1_locked.json
+!/data/pool/
+/data/pool/*
+!/data/pool/dir_A_1trace.pt
 /checkpoints/
 /natural_language_autoencoders/
 /.rl-src/

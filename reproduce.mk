@@ -37,7 +37,7 @@ X235    = data/xfer235b/dirs_clean
         baselines baselines-amend-e baselines-amend-f baselines-report \
         selective gated vers-p \
         distill-1.7b distill-1.7b-dpo distill-1.7b-gated distill-8b distill-offline \
-        figures
+        doubt-breaks delay-ablation figures
 
 repro-help: ## List the paper reproduction targets
 	@grep -hE '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -146,6 +146,12 @@ policy-eval: ## Frozen policy on gsm997 and MATH-500 (4x A100, ~6 h)
 policy-regrade: ## Regrade with the corrected grader; MATH-500 table and levels
 	$(PY) scripts/regrade_journals.py 'data/eval_math500/**' 'data/eval_gsm8k_fresh/**'
 	$(PY) paper/scripts/regrade_policy_tables.py
+
+doubt-breaks: ## Share of paragraph breaks followed by doubt (§1, App. A; CPU, needs policy-eval)
+	$(PY) paper/scripts/doubt_after_breaks.py
+
+delay-ablation: ## Delay 0 against later delays on the dev200 screen (§3.4, App. D; CPU, needs policy-select)
+	$(PY) paper/scripts/delay_ablation.py
 
 gsm8k-full: ## Full GSM8K test, 1,319 x 4 seeds: base, N, concision prompt (1 GPU, ~3.5 h)
 	$(PY) scripts/build_policy_cohort.py --full-test
